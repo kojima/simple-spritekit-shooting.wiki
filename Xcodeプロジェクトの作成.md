@@ -101,3 +101,6 @@ class GameScene: SKScene {
 }
 ```
 以上でクリーンアップ完了です
+
+# シューティングゲーム作成開始！
+<a href="https://github.com/kojima/simple-spritekit-shooting/tree/step01">step01のプログラム</a>と、上でクリーンアップしたプログラムの違いを見比べながら、プログラムを付け足していき、順番にゲームを作っていきましょう！
