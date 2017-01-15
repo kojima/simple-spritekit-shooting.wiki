@@ -11,3 +11,64 @@ MacBookでApp Storeを起動し、Xcodeをインストールします:<br/>
 <img src="https://github.com/kojima/simple-spritekit-shooting/blob/master/screenshots/wiki/new_project_option.png?raw=true" width="800" /><br/>
 <img src="https://github.com/kojima/simple-spritekit-shooting/blob/master/screenshots/wiki/done_creating_project.png?raw=true" width="800" /><br/>
 3.以上で、プロジェクトが作成されます。
+
+# Xcodeプロジェクトのクリーンアップ
+1. Xcode SpriteKitプロジェクトに最初から書かれているプログラムを削除します:<br/>
+<img src="https://github.com/kojima/simple-spritekit-shooting/blob/master/screenshots/wiki/delet_sks_file.png?raw=true" width="800" /><br/>
+<img src="https://github.com/kojima/simple-spritekit-shooting/blob/master/screenshots/wiki/clearn_gameviewcontroller.png?raw=true" width="800" /><br/>
+**[修正後の`GameViewController.swift`]**<br/>
+``` swift
+//
+//  GameViewController.swift
+//  ShootingGame
+//
+//  Created by Hidenori Kojima on 2017/01/15.
+//  Copyright © 2017年 Hidenori Kojima. All rights reserved.
+//
+
+import UIKit
+import SpriteKit
+import GameplayKit
+
+class GameViewController: UIViewController {
+
+    override func viewDidLoad() {
+        super.viewDidLoad()
+        
+        if let view = self.view as! SKView? {
+            let scene = GameScene(size: view.frame.size)
+            // Set the scale mode to scale to fit the window
+            scene.scaleMode = .aspectFill
+            
+            // Present the scene
+            view.presentScene(scene)
+
+            view.ignoresSiblingOrder = true
+            
+            view.showsFPS = true
+            view.showsNodeCount = true
+        }
+    }
+
+    override var shouldAutorotate: Bool {
+        return true
+    }
+
+    override var supportedInterfaceOrientations: UIInterfaceOrientationMask {
+        if UIDevice.current.userInterfaceIdiom == .phone {
+            return .allButUpsideDown
+        } else {
+            return .all
+        }
+    }
+
+    override func didReceiveMemoryWarning() {
+        super.didReceiveMemoryWarning()
+        // Release any cached data, images, etc that aren't in use.
+    }
+
+    override var prefersStatusBarHidden: Bool {
+        return true
+    }
+}
+```
