@@ -100,3 +100,4 @@ class GameScene: SKScene {
     }
 }
 ```
+2. 以上でクリーンアップ完了です
